@@ -1,0 +1,44 @@
+{
+  "name": "crawlora/spothero",
+  "description": "PHP client for Crawlora's hosted SpotHero API. Access parking facilities, airport listings, event parking, and hourly and monthly searches.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "spothero",
+    "spothero-api",
+    "spothero-scraper",
+    "spothero-data",
+    "spothero-parking-facilities",
+    "spothero-airport-listings",
+    "spothero-event-parking",
+    "spothero-hourly-monthly-searches"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Spothero\\": "php/src/Crawlora/Spothero/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Spothero\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=spothero-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-spothero",
+    "docs": "https://github.com/Crawlora-org/crawlora-spothero/blob/main/php/README.md"
+  }
+}

@@ -1,0 +1,1665 @@
+{
+  "platform": "spothero",
+  "operationCount": 27,
+  "operationIds": [
+    "spothero-airport",
+    "spothero-airport-search",
+    "spothero-airports",
+    "spothero-cities",
+    "spothero-city",
+    "spothero-city-destination",
+    "spothero-destination",
+    "spothero-destination-categories",
+    "spothero-destination-rates",
+    "spothero-destinations",
+    "spothero-event",
+    "spothero-event-details",
+    "spothero-events",
+    "spothero-events-nearby",
+    "spothero-events-search",
+    "spothero-facilities-lookup",
+    "spothero-facility",
+    "spothero-facility-details",
+    "spothero-facility-monthly",
+    "spothero-facility-reviews",
+    "spothero-facility-transient",
+    "spothero-monthly-search",
+    "spothero-performer",
+    "spothero-performers",
+    "spothero-performers-search",
+    "spothero-search-params",
+    "spothero-transient-search"
+  ],
+  "methods": {
+    "airport_search": "spothero-airport-search",
+    "airports": "spothero-airports",
+    "airport": "spothero-airport",
+    "cities": "spothero-cities",
+    "city": "spothero-city",
+    "city_destination": "spothero-city-destination",
+    "destination_categories": "spothero-destination-categories",
+    "destinations": "spothero-destinations",
+    "destination": "spothero-destination",
+    "destination_rates": "spothero-destination-rates",
+    "events": "spothero-events",
+    "events_nearby": "spothero-events-nearby",
+    "events_search": "spothero-events-search",
+    "event": "spothero-event",
+    "event_details": "spothero-event-details",
+    "facilities_lookup": "spothero-facilities-lookup",
+    "facility": "spothero-facility",
+    "facility_details": "spothero-facility-details",
+    "facility_monthly": "spothero-facility-monthly",
+    "facility_reviews": "spothero-facility-reviews",
+    "facility_transient": "spothero-facility-transient",
+    "monthly_search": "spothero-monthly-search",
+    "performers": "spothero-performers",
+    "performers_search": "spothero-performers-search",
+    "performer": "spothero-performer",
+    "search_params": "spothero-search-params",
+    "transient_search": "spothero-transient-search"
+  },
+  "operations": {
+    "spothero-airport-search": {
+      "id": "spothero-airport-search",
+      "method": "GET",
+      "path": "/spothero/airport-search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "iata",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "starts",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "ends",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "oversize",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Three-letter airport code from spothero-airports, e.g. JFK",
+          "in": "query",
+          "name": "iata",
+          "required": true,
+          "type": "string",
+          "x-example": "JFK"
+        },
+        {
+          "description": "Drop-off, ISO-8601 local date-time",
+          "in": "query",
+          "name": "starts",
+          "type": "string"
+        },
+        {
+          "description": "Pick-up, ISO-8601 local date-time",
+          "in": "query",
+          "name": "ends",
+          "type": "string"
+        },
+        {
+          "description": "Price for an oversize vehicle",
+          "in": "query",
+          "name": "oversize",
+          "type": "boolean"
+        },
+        {
+          "description": "Results per page, 1 to 200",
+          "in": "query",
+          "name": "page_size",
+          "type": "integer"
+        },
+        {
+          "description": "Cursor: the after value of the previous page's @next link",
+          "in": "query",
+          "name": "after",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-airports": {
+      "id": "spothero-airports",
+      "method": "GET",
+      "path": "/spothero/airports",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-airport": {
+      "id": "spothero-airport",
+      "method": "GET",
+      "path": "/spothero/airports/{iata}",
+      "pathParams": [
+        "iata"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Three-letter airport code from spothero-airports, e.g. JFK",
+          "in": "path",
+          "name": "iata",
+          "required": true,
+          "type": "string",
+          "x-example": "JFK"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-cities": {
+      "id": "spothero-cities",
+      "method": "GET",
+      "path": "/spothero/cities",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "lat",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "lon",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "order",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ]
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Latitude; with lon, sorts by distance",
+          "in": "query",
+          "name": "lat",
+          "type": "string"
+        },
+        {
+          "description": "Longitude; with lat, sorts by distance",
+          "in": "query",
+          "name": "lon",
+          "type": "string"
+        },
+        {
+          "description": "Distance order, only with lat/lon",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "in": "query",
+          "name": "order",
+          "type": "string"
+        },
+        {
+          "description": "Maximum cities, 1 to 500",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-city": {
+      "id": "spothero-city",
+      "method": "GET",
+      "path": "/spothero/cities/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "SpotHero city id from spothero-cities",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 15
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-city-destination": {
+      "id": "spothero-city-destination",
+      "method": "GET",
+      "path": "/spothero/city-destination",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "city",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "City slug from spothero-cities, e.g. nyc",
+          "in": "query",
+          "name": "city",
+          "required": true,
+          "type": "string",
+          "x-example": "nyc"
+        },
+        {
+          "description": "Destination slug, e.g. national-parking",
+          "in": "query",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "national-parking"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-destination-categories": {
+      "id": "spothero-destination-categories",
+      "method": "GET",
+      "path": "/spothero/destination-categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-destinations": {
+      "id": "spothero-destinations",
+      "method": "GET",
+      "path": "/spothero/destinations",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "city_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "47",
+            "48",
+            "49",
+            "82",
+            "83",
+            "84",
+            "117",
+            "150",
+            "neighborhood",
+            "theaters-and-venues",
+            "landmark",
+            "airport",
+            "hotel",
+            "restaurant",
+            "points-of-interest",
+            "university-parking",
+            "stadium",
+            "festival",
+            "office-buildings",
+            "boroughs",
+            "businesses",
+            "fitness",
+            "condo-buildings",
+            "intersections",
+            "parking-spots",
+            "addresses",
+            "zip-codes",
+            "travel",
+            "cities",
+            "Cruise"
+          ]
+        },
+        {
+          "name": "title",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "City id from spothero-cities",
+          "in": "query",
+          "name": "city_id",
+          "type": "integer"
+        },
+        {
+          "description": "Category id or slug from spothero-destination-categories",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "47",
+            "48",
+            "49",
+            "82",
+            "83",
+            "84",
+            "117",
+            "150",
+            "neighborhood",
+            "theaters-and-venues",
+            "landmark",
+            "airport",
+            "hotel",
+            "restaurant",
+            "points-of-interest",
+            "university-parking",
+            "stadium",
+            "festival",
+            "office-buildings",
+            "boroughs",
+            "businesses",
+            "fitness",
+            "condo-buildings",
+            "intersections",
+            "parking-spots",
+            "addresses",
+            "zip-codes",
+            "travel",
+            "cities",
+            "Cruise"
+          ],
+          "in": "query",
+          "name": "category",
+          "type": "string"
+        },
+        {
+          "description": "Case-insensitive title substring",
+          "in": "query",
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "description": "1-based page, default 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Destinations per page, 1 to 100, default 20",
+          "in": "query",
+          "name": "page_size",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-destination": {
+      "id": "spothero-destination",
+      "method": "GET",
+      "path": "/spothero/destinations/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "SpotHero destination id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 78615
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-destination-rates": {
+      "id": "spothero-destination-rates",
+      "method": "GET",
+      "path": "/spothero/destinations/{id}/rates",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "SpotHero destination id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 78615
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-events": {
+      "id": "spothero-events",
+      "method": "GET",
+      "path": "/spothero/events",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "destination_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "city",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "ordering",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "starts",
+            "-starts",
+            "ends",
+            "-ends",
+            "title",
+            "-title"
+          ]
+        },
+        {
+          "name": "starts",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "ends",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "SpotHero destination id from spothero-destinations",
+          "in": "query",
+          "name": "destination_id",
+          "type": "integer",
+          "x-example": 745
+        },
+        {
+          "description": "City slug or id from spothero-cities, e.g. nyc or 15",
+          "in": "query",
+          "name": "city",
+          "type": "string",
+          "x-example": "nyc"
+        },
+        {
+          "description": "Sort order, default starts; a leading minus reverses it",
+          "enum": [
+            "starts",
+            "-starts",
+            "ends",
+            "-ends",
+            "title",
+            "-title"
+          ],
+          "in": "query",
+          "name": "ordering",
+          "type": "string"
+        },
+        {
+          "description": "Events starting at or after, date or ISO-8601 date-time",
+          "in": "query",
+          "name": "starts",
+          "type": "string"
+        },
+        {
+          "description": "Events starting before, date or ISO-8601 date-time",
+          "in": "query",
+          "name": "ends",
+          "type": "string"
+        },
+        {
+          "description": "1-based page, default 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Events per page, 1 to 100, default 20",
+          "in": "query",
+          "name": "page_size",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-events-nearby": {
+      "id": "spothero-events-nearby",
+      "method": "GET",
+      "path": "/spothero/events/nearby",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "lat",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "lon",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "us",
+            "ca"
+          ]
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Latitude in decimal degrees",
+          "in": "query",
+          "name": "lat",
+          "required": true,
+          "type": "string",
+          "x-example": "40.7505"
+        },
+        {
+          "description": "Longitude in decimal degrees",
+          "in": "query",
+          "name": "lon",
+          "required": true,
+          "type": "string",
+          "x-example": "-73.9934"
+        },
+        {
+          "description": "Market country, default us",
+          "enum": [
+            "us",
+            "ca"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string"
+        },
+        {
+          "description": "Maximum events, 1 to 100, default 10",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-events-search": {
+      "id": "spothero-events-search",
+      "method": "GET",
+      "path": "/spothero/events/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "lat",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "lon",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "ends",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free text, e.g. knicks",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "knicks"
+        },
+        {
+          "description": "Latitude, with lon, to rank by proximity",
+          "in": "query",
+          "name": "lat",
+          "type": "string"
+        },
+        {
+          "description": "Longitude, with lat",
+          "in": "query",
+          "name": "lon",
+          "type": "string"
+        },
+        {
+          "description": "Maximum events, 1 to 10",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Only events up to this RFC 3339 date-time with seconds and an offset, e.g. 2026-12-31T23:59:59-05:00",
+          "in": "query",
+          "name": "ends",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-event": {
+      "id": "spothero-event",
+      "method": "GET",
+      "path": "/spothero/events/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "SpotHero event id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 1435960
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-event-details": {
+      "id": "spothero-event-details",
+      "method": "GET",
+      "path": "/spothero/events/{id}/details",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "SpotHero event id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 1393592
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-facilities-lookup": {
+      "id": "spothero-facilities-lookup",
+      "method": "GET",
+      "path": "/spothero/facilities/lookup",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "ids",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated facility ids, 1 to 100",
+          "in": "query",
+          "name": "ids",
+          "required": true,
+          "type": "string",
+          "x-example": "2488,40510"
+        },
+        {
+          "description": "1-based page number, default 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Facilities per page, 1 to 100, default 100",
+          "in": "query",
+          "name": "page_size",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-facility": {
+      "id": "spothero-facility",
+      "method": "GET",
+      "path": "/spothero/facilities/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "SpotHero facility id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 40510
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-facility-details": {
+      "id": "spothero-facility-details",
+      "method": "GET",
+      "path": "/spothero/facilities/{id}/details",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "SpotHero facility id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 2488
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-facility-monthly": {
+      "id": "spothero-facility-monthly",
+      "method": "GET",
+      "path": "/spothero/facilities/{id}/monthly",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "starts",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "SpotHero facility id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 2488
+        },
+        {
+          "description": "Monthly start, ISO-8601 date-time such as 2026-12-01T00:00:00-05:00",
+          "in": "query",
+          "name": "starts",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-facility-reviews": {
+      "id": "spothero-facility-reviews",
+      "method": "GET",
+      "path": "/spothero/facilities/{id}/reviews",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "SpotHero facility id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 40510
+        },
+        {
+          "description": "1-based page number, default 1; 10 reviews per page",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-facility-transient": {
+      "id": "spothero-facility-transient",
+      "method": "GET",
+      "path": "/spothero/facilities/{id}/transient",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "starts",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "ends",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "oversize",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "SpotHero facility id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 40510
+        },
+        {
+          "description": "Parking start, ISO-8601 local date-time",
+          "in": "query",
+          "name": "starts",
+          "type": "string"
+        },
+        {
+          "description": "Parking end, ISO-8601 local date-time",
+          "in": "query",
+          "name": "ends",
+          "type": "string"
+        },
+        {
+          "description": "Price for an oversize vehicle",
+          "in": "query",
+          "name": "oversize",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-monthly-search": {
+      "id": "spothero-monthly-search",
+      "method": "GET",
+      "path": "/spothero/monthly-search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "lat",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "lon",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "starts",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "oversize",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "max_distance_meters",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "include_walking_distance",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "show_unavailable",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "sort_by",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "relevance"
+          ]
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search latitude in decimal degrees",
+          "in": "query",
+          "name": "lat",
+          "required": true,
+          "type": "string",
+          "x-example": "40.7579"
+        },
+        {
+          "description": "Search longitude in decimal degrees",
+          "in": "query",
+          "name": "lon",
+          "required": true,
+          "type": "string",
+          "x-example": "-73.9722"
+        },
+        {
+          "description": "Monthly start, ISO-8601 date-time such as 2026-12-01T00:00:00-05:00",
+          "in": "query",
+          "name": "starts",
+          "type": "string"
+        },
+        {
+          "description": "Results per page, 1 to 200",
+          "in": "query",
+          "name": "page_size",
+          "type": "integer"
+        },
+        {
+          "description": "Oversize vehicle flag",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "in": "query",
+          "name": "oversize",
+          "type": "string"
+        },
+        {
+          "description": "Search radius in meters, 1 to 100000",
+          "in": "query",
+          "name": "max_distance_meters",
+          "type": "integer"
+        },
+        {
+          "description": "Add walking distance and duration",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "in": "query",
+          "name": "include_walking_distance",
+          "type": "string"
+        },
+        {
+          "description": "Also return sold-out facilities",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "in": "query",
+          "name": "show_unavailable",
+          "type": "string"
+        },
+        {
+          "description": "Sort; only relevance is accepted upstream",
+          "enum": [
+            "relevance"
+          ],
+          "in": "query",
+          "name": "sort_by",
+          "type": "string"
+        },
+        {
+          "description": "Cursor: the after value of the previous page's @next link",
+          "in": "query",
+          "name": "after",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-performers": {
+      "id": "spothero-performers",
+      "method": "GET",
+      "path": "/spothero/performers",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "1-based page number, default 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Performers per page, 1 to 500, default 100",
+          "in": "query",
+          "name": "page_size",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-performers-search": {
+      "id": "spothero-performers-search",
+      "method": "GET",
+      "path": "/spothero/performers/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free text, e.g. taylor",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "taylor"
+        },
+        {
+          "description": "Maximum performers, 1 to 10",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-performer": {
+      "id": "spothero-performer",
+      "method": "GET",
+      "path": "/spothero/performers/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "SpotHero performer id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 287
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-search-params": {
+      "id": "spothero-search-params",
+      "method": "GET",
+      "path": "/spothero/search-params",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "lat",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "lon",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "monthly",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "starts",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "ends",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free text; required unless lat/lon are given",
+          "in": "query",
+          "name": "query",
+          "type": "string"
+        },
+        {
+          "description": "Latitude, with lon",
+          "in": "query",
+          "name": "lat",
+          "type": "string"
+        },
+        {
+          "description": "Longitude, with lat",
+          "in": "query",
+          "name": "lon",
+          "type": "string"
+        },
+        {
+          "description": "Resolve for a monthly search",
+          "in": "query",
+          "name": "monthly",
+          "type": "boolean"
+        },
+        {
+          "description": "Window start, ISO-8601 local date-time",
+          "in": "query",
+          "name": "starts",
+          "type": "string"
+        },
+        {
+          "description": "Window end, ISO-8601 local date-time",
+          "in": "query",
+          "name": "ends",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "spothero-transient-search": {
+      "id": "spothero-transient-search",
+      "method": "GET",
+      "path": "/spothero/transient-search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "lat",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "lon",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "starts",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "ends",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "oversize",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "max_distance_meters",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "include_walking_distance",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "show_unavailable",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "overflow_candidates",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search latitude in decimal degrees",
+          "in": "query",
+          "name": "lat",
+          "required": true,
+          "type": "string",
+          "x-example": "40.7579"
+        },
+        {
+          "description": "Search longitude in decimal degrees",
+          "in": "query",
+          "name": "lon",
+          "required": true,
+          "type": "string",
+          "x-example": "-73.9722"
+        },
+        {
+          "description": "Parking start, ISO-8601 local date-time such as 2026-12-01T10:00:00",
+          "in": "query",
+          "name": "starts",
+          "type": "string"
+        },
+        {
+          "description": "Parking end, ISO-8601 local date-time such as 2026-12-01T14:00:00",
+          "in": "query",
+          "name": "ends",
+          "type": "string"
+        },
+        {
+          "description": "Results per page, 1 to 200",
+          "in": "query",
+          "name": "page_size",
+          "type": "integer"
+        },
+        {
+          "description": "Price for an oversize vehicle",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "in": "query",
+          "name": "oversize",
+          "type": "string"
+        },
+        {
+          "description": "Search radius in meters, 1 to 100000",
+          "in": "query",
+          "name": "max_distance_meters",
+          "type": "integer"
+        },
+        {
+          "description": "Add walking distance and duration",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "in": "query",
+          "name": "include_walking_distance",
+          "type": "string"
+        },
+        {
+          "description": "Also return sold-out facilities",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "in": "query",
+          "name": "show_unavailable",
+          "type": "string"
+        },
+        {
+          "description": "Cursor: the after value of the previous page's @next link",
+          "in": "query",
+          "name": "after",
+          "type": "string"
+        },
+        {
+          "description": "Cursor: the overflow_candidates value of the previous page's @next link",
+          "in": "query",
+          "name": "overflow_candidates",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
