@@ -1,0 +1,2332 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "spothero.Address": {
+      "properties": {
+        "city": {
+          "type": "string"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "postal_code": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "street_address": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.AirportResponse": {
+      "properties": {
+        "airport": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.AirportSearchResponse": {
+      "properties": {
+        "@next": {
+          "type": "string"
+        },
+        "airport": {
+          "type": "object"
+        },
+        "display": {
+          "type": "object"
+        },
+        "results": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "tracking": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.AirportsResponse": {
+      "properties": {
+        "airports": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.Availability": {
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "available_spaces": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.CitiesResponse": {
+      "properties": {
+        "cities": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.CityResponse": {
+      "properties": {
+        "city": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.DestinationCategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/spothero.DestinationCategory"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.DestinationCategory": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.DestinationRatesResponse": {
+      "properties": {
+        "rates": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.DestinationResponse": {
+      "properties": {
+        "destination": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.DestinationsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "destinations": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "has_next": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_size": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.Distance": {
+      "properties": {
+        "walking_meters": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.EventDetailsResponse": {
+      "properties": {
+        "event": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.EventResponse": {
+      "properties": {
+        "event": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.EventsNearbyResponse": {
+      "properties": {
+        "events": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "resolved_location": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.EventsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "events": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "has_next": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_size": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.EventsSearchResponse": {
+      "properties": {
+        "events": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.FacilitiesLookupResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "facilities": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "has_next": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_size": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.Facility": {
+      "properties": {
+        "common": {
+          "$ref": "#/definitions/spothero.FacilityCommon"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.FacilityCommon": {
+      "properties": {
+        "addresses": {
+          "items": {
+            "$ref": "#/definitions/spothero.Address"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "rating": {
+          "$ref": "#/definitions/spothero.Rating"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.FacilityDetailsResponse": {
+      "properties": {
+        "details": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.FacilityRatesResponse": {
+      "properties": {
+        "result": {
+          "type": "object"
+        },
+        "tracking": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.FacilityResponse": {
+      "properties": {
+        "facility": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.FacilityReviewsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "facility_id": {
+          "type": "integer"
+        },
+        "has_next": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_size": {
+          "type": "integer"
+        },
+        "reviews": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.PerformerResponse": {
+      "properties": {
+        "performer": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.PerformersResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "has_next": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_size": {
+          "type": "integer"
+        },
+        "performers": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.PerformersSearchResponse": {
+      "properties": {
+        "performers": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.Rating": {
+      "properties": {
+        "average": {
+          "type": "number"
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.SearchParamsResponse": {
+      "properties": {
+        "params": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.TransientListing": {
+      "properties": {
+        "availability": {
+          "$ref": "#/definitions/spothero.Availability"
+        },
+        "distance": {
+          "$ref": "#/definitions/spothero.Distance"
+        },
+        "facility": {
+          "$ref": "#/definitions/spothero.Facility"
+        },
+        "options": {
+          "description": "Options is the native options object (for example\ncommuter_card_eligible), unchanged.",
+          "type": "object"
+        },
+        "rates": {
+          "description": "Rates is the native array of rate objects: the quote (advertised and\ntotal price, line items, meta, order), quote_adjustment and the\ntransient or monthly offer, unchanged.",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "vehicle": {
+          "description": "Vehicle is the native vehicle object echoed by transient searches,\nunchanged.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "spothero.TransientSearchResponse": {
+      "properties": {
+        "@next": {
+          "description": "Next is the native `@next` pagination link, unchanged (\"\" on the last\npage).",
+          "type": "string"
+        },
+        "display": {
+          "description": "Display is the native display block (for example map_radius and\nmax_distance_meters), unchanged.",
+          "type": "object"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/spothero.TransientListing"
+          },
+          "type": "array"
+        },
+        "tracking": {
+          "description": "Tracking is the native tracking block (search and action identifiers),\nunchanged.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/spothero/airport-search": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /v2/search/airport and returns its native payload as published: the airport (code, names, coordinates) and one page of its parking listings for a drop-off/pick-up window, each with availability, distance, the facility record (including shuttle and transportation details) and rates with quotes and value tags, plus the @next link and display and tracking blocks. Get valid codes from spothero-airports; page with the after value of @next.",
+        "operationId": "spothero-airport-search",
+        "parameters": [
+          {
+            "description": "Three-letter airport code from spothero-airports, e.g. JFK",
+            "in": "query",
+            "name": "iata",
+            "required": true,
+            "type": "string",
+            "x-example": "JFK"
+          },
+          {
+            "description": "Drop-off, ISO-8601 local date-time",
+            "in": "query",
+            "name": "starts",
+            "type": "string"
+          },
+          {
+            "description": "Pick-up, ISO-8601 local date-time",
+            "in": "query",
+            "name": "ends",
+            "type": "string"
+          },
+          {
+            "description": "Price for an oversize vehicle",
+            "in": "query",
+            "name": "oversize",
+            "type": "boolean"
+          },
+          {
+            "description": "Results per page, 1 to 200",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer"
+          },
+          {
+            "description": "Cursor: the after value of the previous page's @next link",
+            "in": "query",
+            "name": "after",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.AirportSearchResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search SpotHero airport parking with prices",
+        "tags": [
+          "spothero"
+        ]
+      }
+    },
+    "/spothero/airports": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /api/v1/airports/: every airport SpotHero serves with its city, IATA code, name and Google place ids. It is the complete value space for the iata parameter of spothero-airport and spothero-airport-search.",
+        "operationId": "spothero-airports",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.AirportsResponse"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List SpotHero airports",
+        "tags": [
+          "spothero"
+        ]
+      }
+    },
+    "/spothero/airports/{iata}": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /api/v1/airports/{iata}/ with the site's include list: the airport's destination record (id, title, address, coordinates, timezone, city), its {airport_name, iata_code}, SEO titles and descriptions, monthly URL, Google places and deep links.",
+        "operationId": "spothero-airport",
+        "parameters": [
+          {
+            "description": "Three-letter airport code from spothero-airports, e.g. JFK",
+            "in": "path",
+            "name": "iata",
+            "required": true,
+            "type": "string",
+            "x-example": "JFK"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.AirportResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SpotHero airport detail",
+        "tags": [
+          "spothero"
+        ]
+      }
+    },
+    "/spothero/cities": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /api/v1/cities/: every SpotHero market (id, title, slug, coordinates, country code), or the markets nearest a coordinate when lat and lon are given. City ids feed spothero-city, spothero-destinations and the city slugs feed spothero-city-destination.",
+        "operationId": "spothero-cities",
+        "parameters": [
+          {
+            "description": "Latitude; with lon, sorts by distance",
+            "in": "query",
+            "name": "lat",
+            "type": "string"
+          },
+          {
+            "description": "Longitude; with lat, sorts by distance",
+            "in": "query",
+            "name": "lon",
+            "type": "string"
+          },
+          {
+            "description": "Distance order, only with lat/lon",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "in": "query",
+            "name": "order",
+            "type": "string"
+          },
+          {
+            "description": "Maximum cities, 1 to 500",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.CitiesResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List SpotHero cities",
+        "tags": [
+          "spothero"
+        ]
+      }
+    },
+    "/spothero/cities/{id}": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /api/v1/cities/{id}/: one market's display name, state, timezone, coordinates, search bounds, phone/support details, SEO copy and its destination_categories (title, slug, weight) — the categories offered on that city's page.",
+        "operationId": "spothero-city",
+        "parameters": [
+          {
+            "description": "SpotHero city id from spothero-cities",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 15
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.CityResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SpotHero city detail and destination categories",
+        "tags": [
+          "spothero"
+        ]
+      }
+    },
+    "/spothero/city-destination": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /api/v1/cities/{city}/destinations/{slug}/: resolves the two slugs of a public spothero.com/destination/{city}/{slug} URL to the same destination record as spothero-destination.",
+        "operationId": "spothero-city-destination",
+        "parameters": [
+          {
+            "description": "City slug from spothero-cities, e.g. nyc",
+            "in": "query",
+            "name": "city",
+            "required": true,
+            "type": "string",
+            "x-example": "nyc"
+          },
+          {
+            "description": "Destination slug, e.g. national-parking",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "national-parking"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.DestinationResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SpotHero destination by URL slugs",
+        "tags": [
+          "spothero"
+        ]
+      }
+    },
+    "/spothero/destination-categories": {
+      "get": {
+        "description": "Returns the complete, live-verified set of 22 SpotHero destination categories (numeric id, slug, title) used by the category filter of spothero-destinations and by destination records' categories ids. Makes no upstream request; spothero-city lists which slugs a given city shows.",
+        "operationId": "spothero-destination-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.DestinationCategoriesResponse"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List SpotHero destination categories",
+        "tags": [
+          "spothero"
+        ]
+      }
+    },
+    "/spothero/destinations": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /api/v1/destinations/: one page of destinations (venues, neighborhoods, airports, hotels, addresses...) filtered by city, category and a case-insensitive title substring, each with the site's include fields. Destination ids feed spothero-destination, spothero-destination-rates and spothero-events.",
+        "operationId": "spothero-destinations",
+        "parameters": [
+          {
+            "description": "City id from spothero-cities",
+            "in": "query",
+            "name": "city_id",
+            "type": "integer"
+          },
+          {
+            "description": "Category id or slug from spothero-destination-categories",
+            "enum": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14",
+              "47",
+              "48",
+              "49",
+              "82",
+              "83",
+              "84",
+              "117",
+              "150",
+              "neighborhood",
+              "theaters-and-venues",
+              "landmark",
+              "airport",
+              "hotel",
+              "restaurant",
+              "points-of-interest",
+              "university-parking",
+              "stadium",
+              "festival",
+              "office-buildings",
+              "boroughs",
+              "businesses",
+              "fitness",
+              "condo-buildings",
+              "intersections",
+              "parking-spots",
+              "addresses",
+              "zip-codes",
+              "travel",
+              "cities",
+              "Cruise"
+            ],
+            "in": "query",
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "description": "Case-insensitive title substring",
+            "in": "query",
+            "name": "title",
+            "type": "string"
+          },
+          {
+            "description": "1-based page, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Destinations per page, 1 to 100, default 20",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.DestinationsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List SpotHero destinations",
+        "tags": [
+          "spothero"
+        ]
+      }
+    },
+    "/spothero/destinations/{id}": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /api/v1/destinations/{id}/ with the site's include list: title, address, coordinates, timezone, city id and slug, category ids, relative URLs, event flags, Google places, deep links, SEO title and, for airports, the {airport_name, iata_code} object.",
+        "operationId": "spothero-destination",
+        "parameters": [
+          {
+            "description": "SpotHero destination id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 78615
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.DestinationResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SpotHero destination detail",
+        "tags": [
+          "spothero"
+        ]
+      }
+    },
+    "/spothero/destinations/{id}/rates": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /v2/midfunnel-rates/destinations/{id}/: the destination page's average parking price bands (commuter, overnight, weekend, event, monthly and airport low/high) and currency. A band of 0.00 means SpotHero shows no price for that mode.",
+        "operationId": "spothero-destination-rates",
+        "parameters": [
+          {
+            "description": "SpotHero destination id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 78615
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.DestinationRatesResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SpotHero destination average parking prices",
+        "tags": [
+          "spothero"
+        ]
+      }
+    },
+    "/spothero/events": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /api/v1/events/: one page of events (title, start/end, recommended parking window, SEO and search URLs) filtered by destination, city and start window and sorted by start, end or title. Every filter is optional; with none the whole event calendar is listed oldest first. Use the parking window as starts/ends for spothero-transient-search.",
+        "operationId": "spothero-events",
+        "parameters": [
+          {
+            "description": "SpotHero destination id from spothero-destinations",
+            "in": "query",
+            "name": "destination_id",
+            "type": "integer",
+            "x-example": 745
+          },
+          {
+            "description": "City slug or id from spothero-cities, e.g. nyc or 15",
+            "in": "query",
+            "name": "city",
+            "type": "string",
+            "x-example": "nyc"
+          },
+          {
+            "description": "Sort order, default starts; a leading minus reverses it",
+            "enum": [
+              "starts",
+              "-starts",
+              "ends",
+              "-ends",
+              "title",
+              "-title"
+            ],
+            "in": "query",
+            "name": "ordering",
+            "type": "string"
+          },
+          {
+            "description": "Events starting at or after, date or ISO-8601 date-time",
+            "in": "query",
+            "name": "starts",
+            "type": "string"
+          },
+          {
+            "description": "Events starting before, date or ISO-8601 date-time",
+            "in": "query",
+            "name": "ends",
+            "type": "string"
+          },
+          {
+            "description": "1-based page, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Events per page, 1 to 100, default 20",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.EventsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List SpotHero events",
+        "tags": [
+          "spothero"
+        ]
+      }
+    },
+    "/spothero/events/nearby": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /api/v1/events/nearby/: the upcoming events nearest a coordinate, each with its parking window and destination record, plus the location SpotHero resolved the request to.",
+        "operationId": "spothero-events-nearby",
+        "parameters": [
+          {
+            "description": "Latitude in decimal degrees",
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "type": "string",
+            "x-example": "40.7505"
+          },
+          {
+            "description": "Longitude in decimal degrees",
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "type": "string",
+            "x-example": "-73.9934"
+          },
+          {
+            "description": "Market country, default us",
+            "enum": [
+              "us",
+              "ca"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string"
+          },
+          {
+            "description": "Maximum events, 1 to 100, default 10",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.EventsNearbyResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List upcoming SpotHero events near a point",
+        "tags": [
+          "spothero"
+        ]
+      }
+    },
+    "/spothero/events/search": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /v2/events/search: free-text search over upcoming events (team, performer, venue), at most 10 results, each with its parking window, popularity score, event types and destination; with lat/lon, nearer events rank first.",
+        "operationId": "spothero-events-search",
+        "parameters": [
+          {
+            "description": "Free text, e.g. knicks",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "knicks"
+          },
+          {
+            "description": "Latitude, with lon, to rank by proximity",
+            "in": "query",
+            "name": "lat",
+            "type": "string"
+          },
+          {
+            "description": "Longitude, with lat",
+            "in": "query",
+            "name": "lon",
+            "type": "string"
+          },
+          {
+            "description": "Maximum events, 1 to 10",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Only events up to this RFC 3339 date-time with seconds and an offset, e.g. 2026-12-31T23:59:59-05:00",
+            "in": "query",
+            "name": "ends",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.EventsSearchResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search SpotHero events",
+        "tags": [
+          "spothero"
+        ]
+      }
+    },
+    "/spothero/events/{id}": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /api/v1/events/{id}/ with the site's include list: title, start/end, recommended parking window, destination id, description, SEO title and description and the event's spothero.com search URL.",
+        "operationId": "spothero-event",
+        "parameters": [
+          {
+            "description": "SpotHero event id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 1435960
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.EventResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SpotHero event detail",
+        "tags": [
+          "spothero"
+        ]
+      }
+    },
+    "/spothero/events/{id}/details": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /v2/events/{id} and returns its native record as published: title, start/end, recommended parking window, SEO URL, popularity score, event types (such as All Sports, NHL, Night, Weekday) and the destination summary (id, title, city, time zone, coordinates). spothero-event returns the booking-site record with SEO copy; this route adds the event types and popularity.",
+        "operationId": "spothero-event-details",
+        "parameters": [
+          {
+            "description": "SpotHero event id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 1393592
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.EventDetailsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SpotHero event types and popularity",
+        "tags": [
+          "spothero"
+        ]
+      }
+    },
+    "/spothero/facilities/lookup": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /api/v1/facilities/?ids=: the public display record of up to 100 facilities in one call (address, coordinates, hours, restrictions, status, redemption instructions), the same record spothero-facility returns for one id. Ids SpotHero does not list are absent from the results.",
+        "operationId": "spothero-facilities-lookup",
+        "parameters": [
+          {
+            "description": "Comma-separated facility ids, 1 to 100",
+            "in": "query",
+            "name": "ids",
+            "required": true,
+            "type": "string",
+            "x-example": "2488,40510"
+          },
+          {
+            "description": "1-based page number, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Facilities per page, 1 to 100, default 100",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.FacilitiesLookupResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Look up many SpotHero facilities by id",
+        "tags": [
+          "spothero"
+        ]
+      }
+    },
+    "/spothero/facilities/{id}": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /api/v1/facilities/{id}/: one garage or lot's public record: title, operator, status, address(es) and coordinates, facility and parking type, hours of operation, height and vehicle restrictions, getting-here and redemption instructions, cancellation policy and images.",
+        "operationId": "spothero-facility",
+        "parameters": [
+          {
+            "description": "SpotHero facility id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 40510
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.FacilityResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SpotHero facility detail",
+        "tags": [
+          "spothero"
+        ]
+      }
+    },
+    "/spothero/facilities/{id}/details": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /v2/facilities/{id} and returns its native record as published: the common block (vehicle and oversize policy, clearance and dimension limits, operator disclosures and terms links, inventory type, hours, images, navigation tip, barcode type), the transient and airport redemption instructions (illustrated steps and shuttle details) and the monthly price bounds. It carries no live prices; use the facility transient and monthly routes for those.",
+        "operationId": "spothero-facility-details",
+        "parameters": [
+          {
+            "description": "SpotHero facility id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 2488
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.FacilityDetailsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SpotHero facility policies and redemption instructions",
+        "tags": [
+          "spothero"
+        ]
+      }
+    },
+    "/spothero/facilities/{id}/monthly": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /v2/search/monthly/{facility_id} and returns its native payload as published: one facility's monthly rates (quotes, access hours, contract terms), its monthly price range and availability for a monthly start date, plus the tracking block. A sold-out facility returns an empty rates list.",
+        "operationId": "spothero-facility-monthly",
+        "parameters": [
+          {
+            "description": "SpotHero facility id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 2488
+          },
+          {
+            "description": "Monthly start, ISO-8601 date-time such as 2026-12-01T00:00:00-05:00",
+            "in": "query",
+            "name": "starts",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.FacilityRatesResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SpotHero facility monthly availability and prices",
+        "tags": [
+          "spothero"
+        ]
+      }
+    },
+    "/spothero/facilities/{id}/reviews": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /api/v1/reviews/?facility_id=: one page (10, newest first) of a facility's public customer reviews as SpotHero publishes them: id, created time, star rating, comment, the rating prompts the customer ticked (such as Clean facility or Friendly staff) and the reviewed rental (id, daily or monthly type, window, vehicle make and model, venue). The total review count is returned and a page past the last answers 404.",
+        "operationId": "spothero-facility-reviews",
+        "parameters": [
+          {
+            "description": "SpotHero facility id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 40510
+          },
+          {
+            "description": "1-based page number, default 1; 10 reviews per page",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.FacilityReviewsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SpotHero facility customer reviews",
+        "tags": [
+          "spothero"
+        ]
+      }
+    },
+    "/spothero/facilities/{id}/transient": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /v2/search/transient/{facility_id}, the listing drawer, and returns its native payload as published: one facility's availability, rates with quotes, amenities, redemption instructions and facility record for a parking window, plus the tracking block.",
+        "operationId": "spothero-facility-transient",
+        "parameters": [
+          {
+            "description": "SpotHero facility id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 40510
+          },
+          {
+            "description": "Parking start, ISO-8601 local date-time",
+            "in": "query",
+            "name": "starts",
+            "type": "string"
+          },
+          {
+            "description": "Parking end, ISO-8601 local date-time",
+            "in": "query",
+            "name": "ends",
+            "type": "string"
+          },
+          {
+            "description": "Price for an oversize vehicle",
+            "in": "query",
+            "name": "oversize",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.FacilityRatesResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SpotHero facility hourly/daily availability and price",
+        "tags": [
+          "spothero"
+        ]
+      }
+    },
+    "/spothero/monthly-search": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /v2/search/monthly and returns its native payload as published: one page of monthly parking listings around a coordinate for a monthly start date, each with availability, distance, the facility record and monthly rates with quotes, access hours and contract terms, plus the @next pagination link and the display and tracking blocks. Page with the after value of @next.",
+        "operationId": "spothero-monthly-search",
+        "parameters": [
+          {
+            "description": "Search latitude in decimal degrees",
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "type": "string",
+            "x-example": "40.7579"
+          },
+          {
+            "description": "Search longitude in decimal degrees",
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "type": "string",
+            "x-example": "-73.9722"
+          },
+          {
+            "description": "Monthly start, ISO-8601 date-time such as 2026-12-01T00:00:00-05:00",
+            "in": "query",
+            "name": "starts",
+            "type": "string"
+          },
+          {
+            "description": "Results per page, 1 to 200",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer"
+          },
+          {
+            "description": "Oversize vehicle flag",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "in": "query",
+            "name": "oversize",
+            "type": "string"
+          },
+          {
+            "description": "Search radius in meters, 1 to 100000",
+            "in": "query",
+            "name": "max_distance_meters",
+            "type": "integer"
+          },
+          {
+            "description": "Add walking distance and duration",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "in": "query",
+            "name": "include_walking_distance",
+            "type": "string"
+          },
+          {
+            "description": "Also return sold-out facilities",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "in": "query",
+            "name": "show_unavailable",
+            "type": "string"
+          },
+          {
+            "description": "Sort; only relevance is accepted upstream",
+            "enum": [
+              "relevance"
+            ],
+            "in": "query",
+            "name": "sort_by",
+            "type": "string"
+          },
+          {
+            "description": "Cursor: the after value of the previous page's @next link",
+            "in": "query",
+            "name": "after",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.TransientSearchResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search SpotHero monthly parking with prices",
+        "tags": [
+          "spothero"
+        ]
+      }
+    },
+    "/spothero/performers": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /api/v1/performers/: one page of the performer directory (artists, teams, festivals and shows that have event parking pages) with id and name, alphabetical, 33,634 performers on 2026-11-29. The directory has no text filter; use spothero-performers-search to find a performer by name.",
+        "operationId": "spothero-performers",
+        "parameters": [
+          {
+            "description": "1-based page number, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Performers per page, 1 to 500, default 100",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.PerformersResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List SpotHero performers",
+        "tags": [
+          "spothero"
+        ]
+      }
+    },
+    "/spothero/performers/search": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /v2/performers/search: free-text search over performers (artist, team, festival), at most 10 results, each with its name, performer id and spothero.com performer parking page URL.",
+        "operationId": "spothero-performers-search",
+        "parameters": [
+          {
+            "description": "Free text, e.g. taylor",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "taylor"
+          },
+          {
+            "description": "Maximum performers, 1 to 10",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.PerformersSearchResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search SpotHero performers",
+        "tags": [
+          "spothero"
+        ]
+      }
+    },
+    "/spothero/performers/{id}": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /api/v1/performers/{id}/: one performer's id and name.",
+        "operationId": "spothero-performer",
+        "parameters": [
+          {
+            "description": "SpotHero performer id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 287
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.PerformerResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SpotHero performer by id",
+        "tags": [
+          "spothero"
+        ]
+      }
+    },
+    "/spothero/search-params": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /api/v1/search-params/: SpotHero's own resolver from free text (venue, address, airport, city) or a coordinate to normalized search parameters — coordinates, default or echoed window, monthly/airport flags, the page type with its city and destination (id, title, airport flag) and the canonical spothero.com URL.",
+        "operationId": "spothero-search-params",
+        "parameters": [
+          {
+            "description": "Free text; required unless lat/lon are given",
+            "in": "query",
+            "name": "query",
+            "type": "string"
+          },
+          {
+            "description": "Latitude, with lon",
+            "in": "query",
+            "name": "lat",
+            "type": "string"
+          },
+          {
+            "description": "Longitude, with lat",
+            "in": "query",
+            "name": "lon",
+            "type": "string"
+          },
+          {
+            "description": "Resolve for a monthly search",
+            "in": "query",
+            "name": "monthly",
+            "type": "boolean"
+          },
+          {
+            "description": "Window start, ISO-8601 local date-time",
+            "in": "query",
+            "name": "starts",
+            "type": "string"
+          },
+          {
+            "description": "Window end, ISO-8601 local date-time",
+            "in": "query",
+            "name": "ends",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.SearchParamsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Resolve a SpotHero search",
+        "tags": [
+          "spothero"
+        ]
+      }
+    },
+    "/spothero/transient-search": {
+      "get": {
+        "description": "Mirrors SpotHero's GET /v2/search/transient and returns its native payload as published: one page of hourly/daily parking listings around a coordinate for a parking window, each with availability, distance, the facility record (address, hours, amenities, images, rating) and rates with quotes (advertised and total price, fee items, quote meta and order), plus the @next pagination link and the display and tracking blocks. Page with the after and overflow_candidates values of @next.",
+        "operationId": "spothero-transient-search",
+        "parameters": [
+          {
+            "description": "Search latitude in decimal degrees",
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "type": "string",
+            "x-example": "40.7579"
+          },
+          {
+            "description": "Search longitude in decimal degrees",
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "type": "string",
+            "x-example": "-73.9722"
+          },
+          {
+            "description": "Parking start, ISO-8601 local date-time such as 2026-12-01T10:00:00",
+            "in": "query",
+            "name": "starts",
+            "type": "string"
+          },
+          {
+            "description": "Parking end, ISO-8601 local date-time such as 2026-12-01T14:00:00",
+            "in": "query",
+            "name": "ends",
+            "type": "string"
+          },
+          {
+            "description": "Results per page, 1 to 200",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer"
+          },
+          {
+            "description": "Price for an oversize vehicle",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "in": "query",
+            "name": "oversize",
+            "type": "string"
+          },
+          {
+            "description": "Search radius in meters, 1 to 100000",
+            "in": "query",
+            "name": "max_distance_meters",
+            "type": "integer"
+          },
+          {
+            "description": "Add walking distance and duration",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "in": "query",
+            "name": "include_walking_distance",
+            "type": "string"
+          },
+          {
+            "description": "Also return sold-out facilities",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "in": "query",
+            "name": "show_unavailable",
+            "type": "string"
+          },
+          {
+            "description": "Cursor: the after value of the previous page's @next link",
+            "in": "query",
+            "name": "after",
+            "type": "string"
+          },
+          {
+            "description": "Cursor: the overflow_candidates value of the previous page's @next link",
+            "in": "query",
+            "name": "overflow_candidates",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/spothero.TransientSearchResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search SpotHero hourly/daily parking with prices",
+        "tags": [
+          "spothero"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "spothero"
+    }
+  ]
+}
